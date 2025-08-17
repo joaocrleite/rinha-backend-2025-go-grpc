@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package payments.v1;
+
+import "google/protobuf/empty.proto";
+
+option go_package = "example.com/pay/grpcdemo/api;api";
+
+service Payments {
+  rpc ProcessPayment(ProcessPaymentRequest) returns (Ack) {}
+  rpc GetSummary(GetSummaryRequest) returns (SummaryResponse) {}
+  rpc PurgePayments(google.protobuf.Empty) returns (Ack) {}
+}
+
+message ProcessPaymentRequest {
+  string correlation_id = 1;
+  int64  amount_cents   = 2;
+  int64  requested_at   = 3;
+}
+
+message Ack {
+  string status = 1;
+}
+
+message GetSummaryRequest {
+  int64 from_millis = 1;
+  int64 to_millis   = 2;
+}
+
+message Summary {
+  int64 total_requests = 1;
+  int64 total_amount_cents = 2;
+}
+
+message SummaryResponse {
+  Summary default = 1;
+  Summary fallback = 2;
+}
